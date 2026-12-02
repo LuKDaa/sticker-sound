@@ -576,9 +576,8 @@
     // Formato: encuadre + (opcional) tabla de resolución × fps.
     // getParams() devuelve { visual, audio, fit } o null si faltan datos.
     function makeFormat({ getParams, grid = true, sync = true, still = false, extras = [] }) {
+      // Siempre modo "ajustar": el sticker lleva bordes transparentes, como los stickers de WhatsApp.
       const f = { mode: "ajustar", an: null, anKey: null, sel: null };
-      const segAjustar = tr(h("button", { class: "on" }), "textContent", "fmt.fit");
-      const segRecortar = tr(h("button"), "textContent", "fmt.crop");
       const calcBtn = tr(h("button", { class: "act" }), "textContent", "fmt.calc");
       const calcInfo = h("span", { class: "muted" });
       let calcState = "hint";
@@ -669,8 +668,6 @@
         if (f.an) renderGrid();
       });
 
-      segAjustar.addEventListener("click", () => { f.mode = "ajustar"; api.onUpdate(); });
-      segRecortar.addEventListener("click", () => { f.mode = "recortar"; api.onUpdate(); });
       calcBtn.addEventListener("click", async () => {
         const p = getParams();
         if (!p) return;
@@ -696,7 +693,7 @@
         api.onUpdate();
       });
 
-      const body = [...extras, h("div", { class: "row" }, tr(h("span"), "textContent", "fmt.frame"), h("span", { class: "seg" }, segAjustar, segRecortar)), stereoRow];
+      const body = [...extras, stereoRow];
       if (grid) body.push(h("div", { class: "row" }, calcBtn, calcInfo), calcBar, staleLbl, gridHost, selLbl, fpsNote, legend);
       if (advanced) body.push(advanced);
 
@@ -712,9 +709,6 @@
           gridHost.style.opacity = stale ? ".35" : "";
           gridHost.style.pointerEvents = stale ? "none" : "";
           calcBtn.disabled = G.busy || !has;
-          segAjustar.disabled = segRecortar.disabled = G.busy;
-          segAjustar.classList.toggle("on", f.mode === "ajustar");
-          segRecortar.classList.toggle("on", f.mode === "recortar");
         },
         // ¿Se puede crear ya? Con tabla hace falta haber calculado y elegido una casilla.
         get ready() { return grid ? fresh() && !!f.sel : !!getParams(); },
