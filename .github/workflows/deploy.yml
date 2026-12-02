@@ -17,6 +17,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # El repo remoto usa SHA-256; checkout hace `git init` sin object-format y
+    # sin esto falla con "mismatched algorithms: client sha1; server sha256".
+    env:
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: init.defaultObjectFormat
+      GIT_CONFIG_VALUE_0: sha256
     steps:
       - name: Checkout
         uses: actions/checkout@v4
