@@ -33,6 +33,7 @@
 - Calcula resolución y fps según el límite de **1 MB** del sticker.
 - Envía el sticker directamente desde **WhatsApp Web**, sin pasar por un archivo intermedio.
 - Interfaz en **español, inglés y portugués**, con detección automática del idioma del sistema.
+- La web de instalación está en **español e inglés** (selector ES/EN) y muestra la versión del ZIP que ofrece.
 - El video y el audio se procesan **en el navegador**: no hay servidor de SoundSticker ni subida de archivos.
 
 > **Proyecto no oficial**, sin relación con WhatsApp ni Meta. Usa funciones internas de WhatsApp Web que pueden cambiar sin aviso. Las condiciones de WhatsApp no autorizan herramientas de terceros: usalo bajo tu responsabilidad.

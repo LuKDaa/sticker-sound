@@ -7,3 +7,5 @@ dev/sample.mp4
 *.log
 
 soundsticker-extension/
+
+public/version.json

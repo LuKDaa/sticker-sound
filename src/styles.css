@@ -31,6 +31,11 @@ body { min-height: 100dvh; }
   margin-bottom: 20px;
 }
 
+.header-actions { display:flex; align-items:center; gap:10px; flex:none; }
+.lang-switch { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; }
+.lang-switch button { border:0; background:none; color:var(--muted); font:600 11px/1 inherit; padding:6px 10px; cursor:pointer; }
+.lang-switch button.on { background:var(--accent); color:#07130c; }
+
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
   width: 42px;
@@ -95,6 +100,8 @@ body { min-height: 100dvh; }
 .button.wide { width: 100%; }
 .download { padding: 14px 18px; font-size: 15px; }
 .hint { color: #7d918c; font-size: 12px; margin: 12px 0 0; text-align: center; }
+.version { margin: 10px 0 0; text-align:center; font-size:11px; color:#60726e; }
+.version code { background:var(--surface-2); border:1px solid var(--border); border-radius:5px; padding:1px 5px; color:var(--accent); }
 
 .card h2 { margin: 0 0 16px; font-size: 19px; letter-spacing: -0.02em; }
 
