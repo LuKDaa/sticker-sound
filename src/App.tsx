@@ -168,7 +168,10 @@ export default function App() {
 
       <footer>
         <span>SoundSticker · sticker con sonido para WhatsApp Web</span>
-        <a href="https://github.com/LuKDaa/sticker-sound" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>
+          <a href="./privacy.html">Privacidad</a> ·{' '}
+          <a href="https://github.com/LuKDaa/sticker-sound" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
       </footer>
     </div>
   )
