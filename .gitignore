@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/ffmpeg/
+soundsticker-extension.zip
+dev/sample.mp4
+.DS_Store
+*.log
