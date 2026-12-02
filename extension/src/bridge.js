@@ -46,9 +46,17 @@
     } else if (d.__waas === "setLang" && LANGS.includes(d.lang)) {
       chrome.storage.local.set({ lang: d.lang });
     } else if (d.__waas === "getLang") {
-      // El panel pregunta al arrancar: el idioma elegido en la página de registro manda.
+      // El panel pregunta al arrancar. Si no hay preferencia guardada, le pasamos
+      // el idioma del sistema/navegador para que arranque en ese idioma.
       chrome.storage.local.get({ lang: null }, (res) => {
-        if (LANGS.includes(res.lang)) window.postMessage({ __waas: "langChanged", lang: res.lang }, location.origin);
+        if (LANGS.includes(res.lang)) {
+          window.postMessage({ __waas: "langChanged", lang: res.lang }, location.origin);
+          return;
+        }
+        let system = "";
+        try { system = chrome.i18n && chrome.i18n.getUILanguage ? chrome.i18n.getUILanguage() : ""; } catch (e) { /* ignore */ }
+        if (!system) system = navigator.language || "";
+        window.postMessage({ __waas: "systemLang", lang: system }, location.origin);
       });
     }
   });

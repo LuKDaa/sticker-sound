@@ -648,7 +648,14 @@
     },
   };
 
+  function langFrom(value) {
+    if (!value) return null;
+    const base = String(value).toLowerCase().replace("_", "-").slice(0, 2);
+    return SUPPORTED.includes(base) ? base : null;
+  }
+
   function detectLang() {
+    // 1) Preferencia elegida por el usuario: gana siempre.
     try {
       const saved = localStorage.getItem(LANG_KEY);
       if (saved) {
@@ -656,9 +663,27 @@
         if (SUPPORTED.includes(parsed)) return parsed;
       }
     } catch (e) { /* ignore */ }
-    const nav = (typeof navigator !== "undefined" && navigator.language) || "";
-    const base = nav.toLowerCase().slice(0, 2);
-    return SUPPORTED.includes(base) ? base : "en";
+
+    // 2) Idioma del sistema/navegador. En el contexto de la extension se puede
+    //    pedir con chrome.i18n; dentro de WhatsApp Web (MAIN world) llega por
+    //    el puente desde el isolated world (ver bridge.js).
+    const candidates = [];
+    try {
+      if (typeof chrome !== "undefined" && chrome.i18n && chrome.i18n.getUILanguage) {
+        candidates.push(chrome.i18n.getUILanguage());
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      if (typeof navigator !== "undefined") {
+        candidates.push(...(navigator.languages || []), navigator.language);
+      }
+    } catch (e) { /* ignore */ }
+
+    for (const candidate of candidates) {
+      const found = langFrom(candidate);
+      if (found) return found;
+    }
+    return "en";
   }
 
   WAAS.lang = detectLang();
@@ -689,11 +714,20 @@
   const pageWorld = typeof chrome === "undefined" || !chrome.storage;
   if (pageWorld) {
     window.addEventListener("message", (ev) => {
-      if (ev.source !== window || !ev.data || ev.data.__waas !== "langChanged") return;
-      const lang = ev.data.lang;
-      if (!SUPPORTED.includes(lang)) return;
-      try { localStorage.setItem(LANG_KEY, JSON.stringify(lang)); } catch (e) { /* ignore */ }
-      WAAS.setLang(lang, { persist: false });
+      if (ev.source !== window || !ev.data) return;
+      if (ev.data.__waas === "langChanged") {
+        const lang = ev.data.lang;
+        if (!SUPPORTED.includes(lang)) return;
+        try { localStorage.setItem(LANG_KEY, JSON.stringify(lang)); } catch (e) { /* ignore */ }
+        WAAS.setLang(lang, { persist: false });
+        return;
+      }
+      if (ev.data.__waas === "systemLang") {
+        // Solo se aplica si el usuario no eligio un idioma a mano.
+        if (localStorage.getItem(LANG_KEY)) return;
+        const found = langFrom(ev.data.lang);
+        if (found) WAAS.setLang(found, { persist: false });
+      }
     });
     try { window.postMessage({ __waas: "getLang" }, location.origin); } catch (e) { /* ignore */ }
   }

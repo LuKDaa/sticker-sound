@@ -36,6 +36,10 @@ navegador.
 Límites: sticker ≤ 1 MB, audio ≤ 1 MB, WebP 64–512 px, hasta 30 fps. Quien
 recibe necesita una versión de WhatsApp que reproduzca stickers con sonido.
 
+**Idioma:** la extensión arranca en el idioma del sistema/navegador (español,
+inglés o portugués). Si preferís otro, usá los botones **ES | EN | PT** del
+panel: la elección queda guardada y gana sobre la detección automática.
+
 ## Desarrollo
 
 ```bash
