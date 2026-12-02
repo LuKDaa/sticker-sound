@@ -1,6 +1,6 @@
 node_modules/
 dist/
-public/ffmpeg/
+public/soundsticker-extension.zip
 soundsticker-extension.zip
 dev/sample.mp4
 .DS_Store

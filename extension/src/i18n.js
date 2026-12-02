@@ -10,7 +10,7 @@
     es: {
       // Encabezado y panel
       "app.title": "SoundSticker",
-      "app.subtitle": "Versión {version} · todo se procesa en tu navegador · máximo 1\u00a0MB por sticker",
+      "app.subtitle": "Sticker con sonido desde WhatsApp Web · 100 % local · máx. 1 MB",
       "app.kofi": "Créditos",
       "app.kofiTitle": "Basado en WA-audio-stickers de Shirtep (PolyForm Noncommercial)",
       "app.close": "Cerrar",
@@ -232,7 +232,7 @@
     en: {
       // Header & panel
       "app.title": "SoundSticker",
-      "app.subtitle": "Version {version} · processed locally in your browser · max 1\u00a0MB per sticker",
+      "app.subtitle": "Sound sticker from WhatsApp Web · 100% local · max 1 MB",
       "app.kofi": "Credits",
       "app.kofiTitle": "Basado en WA-audio-stickers de Shirtep (PolyForm Noncommercial)",
       "app.close": "Close",
@@ -452,7 +452,7 @@
     },
     pt: {
       "app.title": "SoundSticker",
-      "app.subtitle": "Versão {version} · processado no seu navegador · máx. 1\u00a0MB por figurinha",
+      "app.subtitle": "Figurinha com som pelo WhatsApp Web · 100% local · máx. 1 MB",
       "app.kofi": "Créditos",
       "app.kofiTitle": "Baseado em WA-audio-stickers de Shirtep (PolyForm Noncommercial)",
       "app.close": "Fechar",

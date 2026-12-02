@@ -1,4 +1,4 @@
-const CACHE = 'soundsticker-v1'
+const CACHE = 'soundsticker-v2'
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png']
 
 self.addEventListener('install', (event) => {
@@ -22,6 +22,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
+
+  // El ZIP de la extension siempre se sirve desde la red, nunca desde cache.
+  if (url.pathname.endsWith('.zip')) {
+    event.respondWith(fetch(request))
+    return
+  }
 
   // El core de ffmpeg es grande: cache-first para no volver a descargarlo.
   if (url.pathname.includes('/ffmpeg/')) {

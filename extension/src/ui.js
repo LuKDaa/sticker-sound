@@ -12,26 +12,25 @@
   :host { all: initial; }
   * { box-sizing: border-box; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
   .overlay { position: fixed; inset: 0; z-index: 2147483001; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
-  .panel { --bg:#ffffff; --fg:#111b21; --muted:#667781; --card:#f0f2f5; --line:#d1d7db; --accent:#00a884; --accent-fg:#fff;
-           --ok:#25d366; --ok-bg:rgba(37,211,102,.18); --warn:#d29a00; --warn-bg:rgba(240,180,0,.2); --no:#8696a0; --err:#d13b3b;
-           width: min(680px, 96vw); max-height: 94vh; overflow: auto; background: var(--bg); color: var(--fg);
-           border-radius: 14px; padding: 18px 20px 14px; box-shadow: 0 12px 48px rgba(0,0,0,.45); font-size: 14px; }
-  .panel.dark { --bg:#111b21; --fg:#e9edef; --muted:#8696a0; --card:#202c33; --line:#2a3942; --ok-bg:rgba(37,211,102,.22); --warn-bg:rgba(240,180,0,.22); }
+  .panel { --bg:#0b1014; --fg:#e9f1ee; --muted:#93a8a4; --card:#121b21; --line:#26353e; --accent:#25d366; --accent-fg:#07130c;
+           --ok:#25d366; --ok-bg:rgba(37,211,102,.16); --warn:#ffbd59; --warn-bg:rgba(255,189,89,.14); --no:#60726e; --err:#ff7070;
+           width: min(720px, 96vw); max-height: 94vh; overflow: auto; background: var(--bg); color: var(--fg);
+           border-radius: 16px; padding: 18px 20px 14px; box-shadow: 0 16px 48px rgba(0,0,0,.55); font-size: 14px; }
+  .panel.dark { --bg:#0b1014; --fg:#e9f1ee; --muted:#93a8a4; --card:#121b21; --line:#26353e; --accent:#25d366; }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-  h2 { margin: 0; font-size: 19px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand-mark { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:11px; background:var(--accent); color:var(--accent-fg); }
+  h2 { margin: 0; font-size: 19px; letter-spacing:-.02em; }
   .muted { color: var(--muted); font-size: 12px; }
-  .hdr-r { display: flex; align-items: center; gap: 8px; flex: none; }
-  .kofi { display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border-radius: 18px; background: #fff3cf; border: 1px solid #f2c14e;
-          color: #7a4b00; font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .12s, border-color .12s; }
-  .panel.dark .kofi { background: rgba(255,196,60,.12); border-color: rgba(255,196,60,.45); color: #ffcf66; }
-  .kofi:hover { background: #ffe9a8; }
-  .panel.dark .kofi:hover { background: rgba(255,196,60,.22); }
+  .hdr-r { display: flex; align-items: center; gap: 10px; flex: none; }
+  .kofi { font-size:12px; color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .kofi:hover { color:var(--accent); border-color:var(--accent); }
   .note { color: var(--warn); font-size: 12.5px; }
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 6px 0 4px; }
   .tabs button { border: none; background: none; color: var(--muted); padding: 8px 12px; font-size: 13.5px; font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
   .tabs button.on { color: var(--fg); border-bottom-color: var(--accent); }
   .tabdesc { margin: 6px 2px 0; }
-  section { background: var(--card); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  section { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 10px 0; }
   section.off { opacity: .45; pointer-events: none; }
   h3 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
   h3 .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); align-items: center; justify-content: center; font-size: 12px; }
@@ -39,8 +38,8 @@
   .grow { flex: 1; }
   button { font: inherit; cursor: pointer; }
   button:disabled { opacity: .45; cursor: default; }
-  .act { padding: 8px 16px; border-radius: 18px; border: none; background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-  .sec { padding: 5px 11px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 12.5px; }
+  .act { padding: 10px 18px; border-radius: 10px; border: none; background: var(--accent); color: var(--accent-fg); font-weight: 650; }
+  .sec { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 12.5px; }
   .icon { width: 28px; padding: 4px 0; text-align: center; }
   .close { background: none; border: none; font-size: 22px; color: var(--muted); line-height: 1; }
   input[type=text] { width: 200px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; }
@@ -1152,8 +1151,24 @@
     if (WAAS.onLangChange) WAAS.onLangChange(() => langUpdaters.forEach((fn) => fn()));
 
     const closeBtn = tr(h("button", { class: "close", textContent: "×" }), "title", "app.close");
+    const brandMark = h("span", { class: "brand-mark" });
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "20");
+    svg.setAttribute("height", "20");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4");
+    svg.appendChild(path);
+    brandMark.appendChild(svg);
+    const brand = h("div", { class: "brand" }, brandMark,
+      h("div", null, tr(h("h2"), "textContent", "app.title"),
+        tr(h("div", { class: "muted" }), "textContent", "app.subtitle", () => ({ version: WAAS.VERSION }))));
     const panel = h("div", { class: "panel" },
-      h("header", null, h("div", null, tr(h("h2"), "textContent", "app.title"), tr(h("div", { class: "muted" }), "textContent", "app.subtitle", () => ({ version: WAAS.VERSION }))),
+      h("header", null, brand,
         h("div", { class: "hdr-r" },
           langSeg,
           tr(tr(h("a", { class: "kofi", href: "https://github.com/Shirtep/WA-audio-stickers", target: "_blank", rel: "noopener" }), "title", "app.kofiTitle"), "textContent", "app.kofi"),
