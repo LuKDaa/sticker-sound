@@ -386,6 +386,19 @@ input[type="range"] {
   color: var(--warn);
 }
 
+.alternative {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.28);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.alternative strong { color: var(--accent); }
+.alternative p { margin: 6px 0 0; color: var(--muted); }
+.alternative code { color: var(--text); font-size: 11px; }
+
 .notice span { flex: none; font-size: 16px; line-height: 1.2; }
 .notice p { margin: 0; font-size: 12px; line-height: 1.55; }
 .notice strong { color: #ffd28a; }

@@ -78,6 +78,15 @@ function Guide() {
           tiene el mismo límite y su perfil de sticker sonoro nativo está deshabilitado.
         </p>
       </div>
+      <div className="alternative">
+        <strong>¿Querés un sticker con sonido ya mismo?</strong>
+        <p>
+          Usá la extensión <em>SoundSticker para WhatsApp Web</em> desde Chrome, Edge o Brave en la
+          PC (carpeta <code>extension/</code> del repo). Crea el sticker con audio y envíalo a
+          <strong> Mensaje a ti mismo</strong>; desde el celular lo podés favorecer y reutilizar en
+          cualquier chat. Esa es la única forma que funciona hoy sin esperar el rollout.
+        </p>
+      </div>
     </section>
   )
 }

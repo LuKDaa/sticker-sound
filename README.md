@@ -95,6 +95,13 @@ con audio. Quien lo recibe necesita una versión de WhatsApp que reproduzca
 stickers con sonido. Para probar la conversión sin WhatsApp, abrí
 `dev/harness.html`.
 
+**Si querés usarlo en el celular:** la extensión no corre en móvil, pero podés
+crear el sticker con sonido en la PC y enviarlo a **Mensaje a ti mismo**. En el
+teléfono aparece como sticker con sonido en ese chat: mantener presionado →
+**Favorito**, y después lo usás desde la bandeja de stickers en cualquier
+conversación. Es la única forma de tener stickers con sonido en Android hoy sin
+esperar el rollout de WhatsApp.
+
 La PWA sigue sirviendo para generar el MP4 del camino oficial y como
 herramienta independiente; la extensión es la que permite el envío real hoy.
 
