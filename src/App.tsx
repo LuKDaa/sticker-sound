@@ -10,6 +10,7 @@ import {
   writeInput,
 } from './lib/video'
 import { nativeFileSharingAvailable, saveBlob, shareBlob } from './lib/download'
+import CropStage, { type CropValue, type SourceSize } from './components/CropStage'
 import './styles.css'
 
 type Phase = 'idle' | 'preparing' | 'ready' | 'converting' | 'done' | 'error'
@@ -89,6 +90,8 @@ export default function App() {
   const [resultBlob, setResultBlob] = useState<Blob | null>(null)
   const [resultUrl, setResultUrl] = useState<string | null>(null)
   const [videoDuration, setVideoDuration] = useState(0)
+  const [sourceSize, setSourceSize] = useState<SourceSize>({ width: 0, height: 0 })
+  const [crop, setCrop] = useState<CropValue>({ x: 0.5, y: 0.5, zoom: 1 })
   const [start, setStart] = useState(0)
   const [clipDuration, setClipDuration] = useState(MAX_SECONDS)
   const [progress, setProgress] = useState(0)
@@ -139,6 +142,8 @@ export default function App() {
     setResultBlob(null)
     setResultUrl(null)
     setVideoDuration(0)
+    setSourceSize({ width: 0, height: 0 })
+    setCrop({ x: 0.5, y: 0.5, zoom: 1 })
     setStart(0)
     setClipDuration(MAX_SECONDS)
     setProgress(0)
@@ -151,9 +156,25 @@ export default function App() {
     if (!candidate) return
     reset()
     setFile(candidate)
-    setSourceUrl(URL.createObjectURL(candidate))
+    const url = URL.createObjectURL(candidate)
+    setSourceUrl(url)
     setPhase('preparing')
     setLogs([])
+
+    // Medidas del video para calcular el recorte. El visor lo vuelve a confirmar.
+    const measureVideo = document.createElement('video')
+    measureVideo.preload = 'metadata'
+    measureVideo.src = url
+    await new Promise<void>((resolve) => {
+      const done = () => resolve()
+      measureVideo.onloadedmetadata = done
+      measureVideo.onerror = done
+      setTimeout(done, 2000)
+    })
+    if (measureVideo.videoWidth && measureVideo.videoHeight) {
+      setSourceSize({ width: measureVideo.videoWidth, height: measureVideo.videoHeight })
+    }
+    measureVideo.removeAttribute('src')
 
     try {
       const ffmpeg = await getFFmpeg()
@@ -209,7 +230,11 @@ export default function App() {
     setPhase('converting')
     setProgress(0)
     try {
-      const { blob } = await convertToSticker(ffmpeg, inputRef.current, { start, duration: clipDuration })
+      const { blob } = await convertToSticker(ffmpeg, inputRef.current, {
+        start,
+        duration: clipDuration,
+        crop: { ...crop, ...sourceSize },
+      })
       setResultBlob(blob)
       setResultUrl(URL.createObjectURL(blob))
       setPhase('done')
@@ -217,7 +242,7 @@ export default function App() {
       setError(cause instanceof Error ? cause.message : String(cause))
       setPhase('error')
     }
-  }, [start, clipDuration])
+  }, [start, clipDuration, crop, sourceSize])
 
   const install = async () => {
     if (!installEvent) return
@@ -308,9 +333,55 @@ export default function App() {
                     <span className="chip">Fuente</span>
                     <span className="filename" title={file?.name}>{file?.name}</span>
                     <span className="chip subtle">{formatTime(videoDuration)}</span>
+                    {sourceSize.width > 0 && (
+                      <span className="chip subtle">{sourceSize.width}×{sourceSize.height}</span>
+                    )}
                   </div>
-                  <video className="preview source" src={sourceUrl} controls playsInline preload="metadata" />
-                  <p className="hint">Así queda el recorte 1:1 que se va a exportar.</p>
+                  <CropStage
+                    src={sourceUrl}
+                    start={start}
+                    size={sourceSize}
+                    crop={crop}
+                    onChange={setCrop}
+                    onSize={setSourceSize}
+                  />
+                  <div className="crop-controls">
+                    <label className="field">
+                      <span className="field-head"><span>Encuadre / zoom</span><strong>{crop.zoom.toFixed(1)}×</strong></span>
+                      <input
+                        type="range"
+                        min={1}
+                        max={4}
+                        step={0.1}
+                        value={crop.zoom}
+                        disabled={phase === 'converting'}
+                        onChange={(event) => {
+                          const zoom = Number(event.target.value)
+                          setCrop((current) => {
+                            const width = sourceSize.width || 1
+                            const height = sourceSize.height || 1
+                            const halfX = Math.min(width, height) / zoom / (2 * width)
+                            const halfY = Math.min(width, height) / zoom / (2 * height)
+                            const clamp = (value: number, min: number, max: number) =>
+                              Math.min(max, Math.max(min, value))
+                            return {
+                              zoom,
+                              x: clamp(current.x, halfX, 1 - halfX),
+                              y: clamp(current.y, halfY, 1 - halfY),
+                            }
+                          })
+                        }}
+                      />
+                    </label>
+                    <button
+                      className="button ghost small"
+                      disabled={phase === 'converting'}
+                      onClick={() => setCrop({ x: 0.5, y: 0.5, zoom: 1 })}
+                    >
+                      Centrar
+                    </button>
+                  </div>
+                  <p className="hint">Arrastrá el video para mover el recorte 1:1 que se exporta.</p>
                 </div>
               )}
 
@@ -387,7 +458,7 @@ export default function App() {
                     <span className="filename">sticker-con-sonido.mp4</span>
                     <span className="chip subtle">{(resultBlob.size / 1024).toFixed(0)} KB</span>
                   </div>
-                  <video className="preview" src={resultUrl} controls playsInline />
+                  <video className="preview result" src={resultUrl} controls playsInline />
                   <div className="actions">
                     <button className="button primary" onClick={() => saveBlob(resultBlob, 'sticker-con-sonido.mp4')}>
                       Descargar MP4

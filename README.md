@@ -128,6 +128,12 @@ botón **Compartir** nativo en Android.
 Podés arrastrar el video a cualquier parte de la página o pegarlo con
 `Ctrl+V` / `Cmd+V`, como en la web de StikSound.
 
+En **Ajustes** hay un recortador 1:1: arrastrá sobre el visor para mover el
+encuadre, usá el slider de zoom (1× a 4×) para acercar y **Centrar** para
+volver al cuadro original. El mismo valor se aplica en la conversión con un
+filtro `crop=…` previo al escalado a 512×512, con lo que el MP4 final coincide
+con lo que ves en el visor.
+
 ### Instalar la PWA
 
 Chrome → menú → **Agregar a pantalla de inicio**. Funciona offline tras la

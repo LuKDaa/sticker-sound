@@ -64,9 +64,31 @@ export async function measureVolume(
   return match ? Number(match[1]) : null
 }
 
+export interface CropOptions {
+  x: number
+  y: number
+  zoom: number
+  width: number
+  height: number
+}
+
 export interface ConvertOptions {
   start: number
   duration: number
+  crop?: CropOptions
+}
+
+const even = (value: number) => Math.max(2, value - (value % 2))
+
+function cropFilter(crop: CropOptions): string {
+  const side = even(Math.min(crop.width, crop.height) / crop.zoom)
+  const cropWidth = Math.min(even(crop.width), side)
+  const cropHeight = Math.min(even(crop.height), side)
+  const clamp = (value: number, max: number) => Math.min(max, Math.max(0, value))
+  // crop.x / crop.y es el punto del video que queda en el centro del cuadrado.
+  const x = clamp(even(Math.round(crop.x * crop.width - cropWidth / 2)), even(crop.width - cropWidth))
+  const y = clamp(even(Math.round(crop.y * crop.height - cropHeight / 2)), even(crop.height - cropHeight))
+  return `crop=${cropWidth}:${cropHeight}:${x}:${y},scale=${OUTPUT_SIZE}:${OUTPUT_SIZE}`
 }
 
 /**
@@ -76,7 +98,7 @@ export interface ConvertOptions {
 export async function convertToSticker(
   ffmpeg: FFmpeg,
   input: string,
-  { start, duration }: ConvertOptions,
+  { start, duration, crop }: ConvertOptions,
 ): Promise<{ blob: Blob; logs: string[] }> {
   const output = 'sticker.mp4'
   const logs: string[] = []
@@ -91,8 +113,9 @@ export async function convertToSticker(
     '-map', '0:v:0',
     '-map', '0:a:0',
     '-vf', [
-      `scale=${OUTPUT_SIZE}:${OUTPUT_SIZE}:force_original_aspect_ratio=increase`,
-      `crop=${OUTPUT_SIZE}:${OUTPUT_SIZE}`,
+      crop && crop.width > 0 && crop.height > 0
+        ? cropFilter(crop)
+        : `scale=${OUTPUT_SIZE}:${OUTPUT_SIZE}:force_original_aspect_ratio=increase,crop=${OUTPUT_SIZE}:${OUTPUT_SIZE}`,
       'setsar=1',
       'fps=24',
       'format=yuv420p',
