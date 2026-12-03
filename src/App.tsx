@@ -138,6 +138,7 @@ export default function App() {
             <li><Rich text={t('l2')} /></li>
             <li><Rich text={t('l3')} /></li>
             <li><Rich text={t('l4')} /></li>
+            <li><Rich text={t('l5')} /></li>
           </ul>
           <div className="notice">
             <span aria-hidden="true">!</span>
